@@ -1,0 +1,11 @@
+{
+  "features": [
+    "New price and contribution per unit after a price rise or discount",
+    "Break-even volume change: how many sales you can lose, or must gain, to keep today's profit",
+    "Profit now against profit after the change at your expected volume",
+    "Table of price changes from -20% to +20% in 5% steps",
+    "Warning when a discount wipes out the margin on every unit"
+  ],
+  "how": "Contribution margin is `(price - variable cost) / price`. Break-even volume change is `-dP / (cm + dP)`, where `dP` is the price change as a fraction. If `cm + dP <= 0`, no volume break-even exists.",
+  "topics": ["pricing", "small-business", "break-even", "profit-margin", "bakery"]
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" style="--accent:#0e7490">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Price Increase Calculator · Free Open-Source Calculator</title>
+<meta name="description" content="Raise prices 10%: how many customers can you lose and still make more profit? And what a discount really costs.">
+<meta property="og:title" content="Price Increase Calculator">
+<meta property="og:description" content="Raise prices 10%: how many customers can you lose and still make more profit? And what a discount really costs.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://essa-shakeel.github.io/price-change-calculator/">
+<meta property="og:image" content="https://essa-shakeel.github.io/price-change-calculator/assets/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://essa-shakeel.github.io/price-change-calculator/assets/og.png">
+<meta name="theme-color" content="#0e7490">
+<meta name="author" content="Essa Shakeel">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e7490'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Arial' font-weight='700' text-anchor='middle' fill='white'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>
+  <span class="tag">#91 · Business & Freelance</span>
+  <a class="gh" href="https://github.com/Essa-Shakeel/price-change-calculator">View source on GitHub</a>
+</div></header>
+<main class="wrap">
+  <section class="hero">
+    <h1>Price Increase Calculator</h1>
+    <p class="lead">Raise prices 10%: how many customers can you lose and still make more profit? And what a discount really costs.</p>
+  </section>
+
+  <div class="grid">
+    <form id="inputs" class="card" autocomplete="off" onsubmit="return false">
+      <h2>Your numbers</h2>
+      <p class="muted">Enter today's price, what one unit costs you to make or buy, and how many you sell in a period. Then try a price change.</p>
+      <div class="row">
+        <label class="field"><span>Current price ($)</span><input type="number" name="price" value="8.50" min="0" step="any"></label>
+        <label class="field"><span>Variable cost per unit ($)</span><input type="number" name="varCost" value="3.40" min="0" step="any"><small>Ingredients, packaging, delivery. Not rent or wages.</small></label>
+      </div>
+      <div class="row">
+        <label class="field"><span>Units sold per week</span><input type="number" name="units" value="1840" min="0" step="any"></label>
+        <label class="field"><span>Price change (%)</span><input type="number" name="priceChange" value="10" step="any"><small>Use a minus sign for a discount.</small></label>
+      </div>
+      <label class="field"><span>Expected volume change (%)</span><input type="number" name="volumeChange" value="-4" step="any"><small>What you think happens to units sold.</small></label>
+    </form>
+    <section id="results" class="card" aria-live="polite">
+      <h2>Results</h2>
+      <div id="kpis" class="kpis"></div>
+      <p class="note" id="verdict"></p>
+      <h3>Break-even volume by price change</h3>
+      <div id="table"></div>
+      <h3>Profit at each volume change</h3>
+      <div class="chart"><canvas id="chart" role="img" aria-label="Line chart of weekly profit at the new price for volume changes from minus 30 to plus 30 percent"></canvas></div>
+    </section>
+  </div>
+
+  <section class="card how">
+    <h2>How it works</h2>
+    <p>Contribution margin is the share of each price that is left after variable cost: <code>cm = (price - variable cost) / price</code>. Profit per period is <code>(price - variable cost) x units</code>.</p>
+    <p>A price change of <code>dP</code> (as a fraction) moves the new price to <code>price x (1 + dP)</code>. Profit only stays level if volume changes by <code>dv = -dP / (cm + dP)</code>. With a 40% margin, a 10% rise breaks even at a 20% volume loss. A 10% cut needs a 33.33% volume gain.</p>
+    <p>If <code>cm + dP</code> is zero or negative, the price change removes the whole margin, and no volume can make up for it. The calculator shows a warning in that case.</p>
+    <p>Limits: the calculator assumes variable cost per unit is fixed and volume responds in a straight line to price. Customers do not always stay or leave in proportion, and a higher price can change what they buy. Use the expected volume change as a guess, and check it against a few weeks of real sales.</p>
+  </section>
+</main>
+<footer class="foot"><div class="wrap">
+  Built by <a href="https://www.essashakeel.com">Essa Shakeel</a> ·
+  <a href="https://github.com/Essa-Shakeel/price-change-calculator">Source code (MIT)</a> ·
+  Part of <a href="https://essa-shakeel.github.io/finance-100/">Finance 100</a>, 100 free open-source money tools.<br>
+  Educational tool, not financial advice. Runs 100% in your browser: nothing you type is sent anywhere.
+</div></footer>
+</body>
+</html>

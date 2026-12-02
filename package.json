@@ -1,0 +1,14 @@
+{
+  "name": "price-change-calculator",
+  "version": "1.0.0",
+  "description": "Raise prices 10%: how many customers can you lose and still make more profit? And what a discount really costs.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "author": "Essa Shakeel (https://www.essashakeel.com)",
+  "homepage": "https://essa-shakeel.github.io/price-change-calculator/",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "start": "npx --yes serve ."
+  }
+}
